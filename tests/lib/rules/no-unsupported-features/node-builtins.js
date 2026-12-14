@@ -5531,6 +5531,7 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
                 }),
                 ...[
                     { version: "22.16.0" },
+                    { version: ">=22.16" },
                     { version: "22.0.0", allowExperimental: true },
                     { version: "21.2.0", allowExperimental: true },
                     { version: "20.11.0", allowExperimental: true },
@@ -5600,7 +5601,7 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
                                 messageId: "not-supported-till",
                                 data: {
                                     name: "import.meta.dirname",
-                                    supported: "24.0.0 (backported: ^22.16.0)",
+                                    supported: "22.16.0",
                                     version: option.version,
                                 },
                             },
@@ -5642,7 +5643,7 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
                                 messageId: "not-supported-till",
                                 data: {
                                     name: "import.meta.filename",
-                                    supported: "24.0.0 (backported: ^22.16.0)",
+                                    supported: "22.16.0",
                                     version: option.version,
                                 },
                             },
@@ -5839,7 +5840,7 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
                             messageId: "not-supported-till",
                             data: {
                                 name: "import.meta.dirname",
-                                supported: "24.0.0 (backported: ^22.16.0)",
+                                supported: "22.16.0",
                                 version: "21.2.0",
                             },
                         },
