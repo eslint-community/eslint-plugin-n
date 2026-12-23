@@ -41,6 +41,13 @@ new RuleTester({
         "import { spawn } from 'unrelated-module'; spawn('echo hello')",
         "import { spawn } from 'child_process'; spawn('echo hello', null, { shell: true })",
         "import { spawn } from 'child_process'; spawn('echo hello', [], { shell: true, shell: false, ...options })",
+        "import { spawn } from 'child_process'; const options = { shell: false }; options.shell = true; spawn('echo hello', options)",
+        "import { spawn } from 'child_process'; const options = {}; const alias = options; alias.shell = true; spawn('echo hello', [], options)",
+        "import { execFile } from 'child_process'; execFile('echo hello', callback)",
+        "import { execFile } from 'child_process'; execFile('echo hello', { shell: true }, () => {})",
+        "const cp = require('node:child_process'); cp.spawn = custom; cp.spawn('echo hello')",
+        "const cp = require('node:child_process'); cp['spawn'] = custom; cp.spawn('echo hello')",
+        "let { spawn } = require('node:child_process'); spawn = custom; spawn('echo hello')",
     ],
     invalid: [
         ...["spawn", "spawnSync", "execFile", "execFileSync"].flatMap(name => [
@@ -90,6 +97,16 @@ new RuleTester({
         invalid(
             "import { execFile } from 'node:child_process'; execFile('git status', ['--short'])",
             "execFile"
+        ),
+        invalid(
+            "import { spawn } from 'child_process'; const options = { shell: false }; spawn('echo hello', options)"
+        ),
+        ...["() => {}", "function () {}", "[], () => {}", "{}, () => {}"].map(
+            args =>
+                invalid(
+                    `import { execFile } from 'child_process'; execFile('echo hello', ${args})`,
+                    "execFile"
+                )
         ),
     ],
 })

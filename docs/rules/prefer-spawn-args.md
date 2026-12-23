@@ -59,6 +59,9 @@ The rule deliberately skips dynamic commands, unknown argument lists and
 options that might enable shell mode. It only reports commands with statically
 known whitespace, not every invalid executable name.
 
+It also skips calls where the child process method or the options object is
+reassigned or has a property changed elsewhere in the file.
+
 Executable paths can legitimately contain spaces. If a project uses paths like
 these, disable this opt-in rule for those calls.
 
