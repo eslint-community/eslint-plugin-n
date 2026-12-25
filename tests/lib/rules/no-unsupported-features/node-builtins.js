@@ -5712,6 +5712,38 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
             ],
         },
 
+        {
+            valid: [
+                {
+                    code: "new EventSource('https://example.com/events')",
+                    options: [
+                        {
+                            version: "^20.18.0 || >=22.3.0",
+                            allowExperimental: true,
+                        },
+                    ],
+                    languageOptions: { globals: { EventSource: "readonly" } },
+                },
+            ],
+            invalid: [
+                {
+                    code: "new EventSource('https://example.com/events')",
+                    options: [{ version: ">=22.0.0", allowExperimental: true }],
+                    languageOptions: { globals: { EventSource: "readonly" } },
+                    errors: [
+                        {
+                            messageId: "not-experimental-till",
+                            data: {
+                                name: "EventSource",
+                                experimental: "22.3.0 (backported: ^20.18.0)",
+                                version: ">=22.0.0",
+                            },
+                        },
+                    ],
+                },
+            ],
+        },
+
         //----------------------------------------------------------------------
         // globals that no longer need experimental flags
         //----------------------------------------------------------------------
