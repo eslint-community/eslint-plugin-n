@@ -1,5 +1,12 @@
 # Changelog
 
+## [18.6.1](https://github.com/eslint-community/eslint-plugin-n/compare/v18.6.0...v18.6.1) (2026-12-27)
+
+
+### 🩹 Fixes
+
+* **no-unsupported-features/node-builtins:** EventSource is experimental since Node.js 22.3.0 and 20.18.0 ([#600](https://github.com/eslint-community/eslint-plugin-n/issues/600)) ([26a45da](https://github.com/eslint-community/eslint-plugin-n/commit/26a45dadfe35ae63956ce6d5e0801397ef96bff2))
+
 ## [18.6.0](https://github.com/eslint-community/eslint-plugin-n/compare/v18.5.0...v18.6.0) (2026-11-25)
 
 
