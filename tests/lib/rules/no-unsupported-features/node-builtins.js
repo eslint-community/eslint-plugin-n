@@ -4467,6 +4467,77 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
             ],
         },
 
+        {
+            valid: [
+                {
+                    code: "new URLPattern({ pathname: '/books/:id' })",
+                    options: [{ version: ">=24.0.0", allowExperimental: true }],
+                    languageOptions: { globals: { URLPattern: "readonly" } },
+                },
+                {
+                    code: "new globalThis.URLPattern({ pathname: '/books/:id' })",
+                    options: [{ version: ">=24.0.0", allowExperimental: true }],
+                    languageOptions: { globals: { globalThis: "readonly" } },
+                },
+                {
+                    code: "new URLPattern({ pathname: '/books/:id' })",
+                    options: [{ version: ">=22.0.0", ignores: ["URLPattern"] }],
+                    languageOptions: { globals: { URLPattern: "readonly" } },
+                },
+            ],
+            invalid: [
+                ...[">=22.0.0", ">=24.0.0"].map(version => ({
+                    code: "new URLPattern({ pathname: '/books/:id' })",
+                    options: [{ version }],
+                    languageOptions: { globals: { URLPattern: "readonly" } },
+                    errors: [
+                        {
+                            messageId: "not-supported-yet",
+                            data: { name: "URLPattern", version },
+                        },
+                    ],
+                })),
+                ...[
+                    {
+                        code: "new URLPattern({ pathname: '/books/:id' })",
+                        languageOptions: {
+                            globals: { URLPattern: "readonly" },
+                        },
+                    },
+                    {
+                        code: "new globalThis.URLPattern({ pathname: '/books/:id' })",
+                        languageOptions: {
+                            globals: { globalThis: "readonly" },
+                        },
+                    },
+                ].map(testCase => ({
+                    ...testCase,
+                    options: [{ version: ">=23.8.0", allowExperimental: true }],
+                    errors: [
+                        {
+                            messageId: "not-experimental-till",
+                            data: {
+                                name: "URLPattern",
+                                experimental: "24.0.0",
+                                version: ">=23.8.0",
+                            },
+                        },
+                    ],
+                })),
+                {
+                    code: "new URLPattern({ pathname: '/books/:id' })",
+                    options: [{ version: ">=24.0.0", allowUnflagged: true }],
+                    languageOptions: { globals: { URLPattern: "readonly" } },
+                    errors: [
+                        {
+                            messageId: "not-supported-yet",
+                            data: { name: "URLPattern", version: ">=24.0.0" },
+                        },
+                    ],
+                },
+            ],
+        },
+
         //----------------------------------------------------------------------
         // util
         //----------------------------------------------------------------------
