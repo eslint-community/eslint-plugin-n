@@ -3179,6 +3179,10 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
                     options: [{ version: "9.3.0" }],
                 },
                 {
+                    code: "const mod = require('node:module'); process.nextTick(mod.enableCompileCache);",
+                    options: [{ version: "24.15.0" }],
+                },
+                {
                     code: "require.resolve.paths()",
                     options: [
                         {
@@ -3223,6 +3227,34 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
                                 supported:
                                     "9.3.0 (backported: ^8.10.0, ^6.13.0)",
                                 version: "9.2.9",
+                            },
+                        },
+                    ],
+                },
+                {
+                    code: "const mod = require('node:module'); mod.enableCompileCache.call(mod);",
+                    options: [{ version: "22.7.0" }],
+                    errors: [
+                        {
+                            messageId: "not-supported-till",
+                            data: {
+                                name: "module.enableCompileCache",
+                                supported: "24.15.0",
+                                version: "22.7.0",
+                            },
+                        },
+                    ],
+                },
+                {
+                    code: "const mod = require('node:module'); process.nextTick(mod.enableCompileCache);",
+                    options: [{ version: "22.7.0" }],
+                    errors: [
+                        {
+                            messageId: "not-supported-till",
+                            data: {
+                                name: "module.enableCompileCache",
+                                supported: "24.15.0",
+                                version: "22.7.0",
                             },
                         },
                     ],
