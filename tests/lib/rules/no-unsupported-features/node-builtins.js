@@ -5880,6 +5880,48 @@ new RuleTester({ languageOptions: { sourceType: "module" } }).run(
             ],
         },
 
+        {
+            valid: [
+                ...[
+                    ["sessionStorage.getItem('a')", "sessionStorage"],
+                    ["void Storage", "Storage"],
+                    ["globalThis.sessionStorage.getItem('a')", "globalThis"],
+                ].map(([code, name]) => ({
+                    code,
+                    options: [{ version: ">=25.0.0", allowUnflagged: true }],
+                    languageOptions: { globals: { [name]: "readonly" } },
+                })),
+            ],
+            invalid: [
+                ...[
+                    ["localStorage.getItem('a')", "localStorage"],
+                    ["sessionStorage.getItem('a')", "sessionStorage"],
+                    ["void Storage", "Storage"],
+                ].map(([code, name]) => ({
+                    code,
+                    options: [{ version: ">=24.0.0", allowUnflagged: true }],
+                    languageOptions: { globals: { [name]: "readonly" } },
+                    errors: [
+                        {
+                            messageId: "not-supported-yet",
+                            data: { name, version: ">=24.0.0" },
+                        },
+                    ],
+                })),
+                {
+                    code: "localStorage.getItem('a')",
+                    options: [{ version: ">=25.0.0", allowUnflagged: true }],
+                    languageOptions: { globals: { localStorage: "readonly" } },
+                    errors: [
+                        {
+                            messageId: "not-supported-yet",
+                            data: { name: "localStorage", version: ">=25.0.0" },
+                        },
+                    ],
+                },
+            ],
+        },
+
         //----------------------------------------------------------------------
         // sqlite
         //----------------------------------------------------------------------
