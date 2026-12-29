@@ -129,6 +129,7 @@ new RuleTester().run("no-process-env", rule, {
         },
         {
             code: "const { NODE_ENV, ...rest } = process.env",
+            languageOptions: { ecmaVersion: 2018 },
             options: [{ allowedVariables: ["NODE_ENV"] }],
             errors: [{ messageId: "unexpectedProcessEnv" }],
         },
