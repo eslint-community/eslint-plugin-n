@@ -30,6 +30,26 @@ new RuleTester().run("no-process-env", rule, {
             code: "process['env']['NODE_ENV']",
             options: [{ allowedVariables: ["NODE_ENV"] }],
         },
+        {
+            code: "const { NODE_ENV } = process.env",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+        },
+        {
+            code: 'const { NODE_ENV: env = "dev" } = process.env',
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+        },
+        {
+            code: 'const { "NODE_ENV": env } = process["env"]',
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+        },
+        {
+            code: ";({ NODE_ENV } = process.env)",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+        },
+        {
+            code: "function f({ NODE_ENV } = process.env) {}",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+        },
     ],
 
     invalid: [
@@ -94,6 +114,31 @@ new RuleTester().run("no-process-env", rule, {
         },
         {
             code: "process['env'][NODE_ENV]",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+            errors: [{ messageId: "unexpectedProcessEnv" }],
+        },
+        {
+            code: "const { OTHER_VARIABLE } = process.env",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+            errors: [{ messageId: "unexpectedProcessEnv" }],
+        },
+        {
+            code: "const { NODE_ENV, OTHER_VARIABLE } = process.env",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+            errors: [{ messageId: "unexpectedProcessEnv" }],
+        },
+        {
+            code: "const { NODE_ENV, ...rest } = process.env",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+            errors: [{ messageId: "unexpectedProcessEnv" }],
+        },
+        {
+            code: "const { [NODE_ENV]: env } = process.env",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+            errors: [{ messageId: "unexpectedProcessEnv" }],
+        },
+        {
+            code: "const {} = process.env",
             options: [{ allowedVariables: ["NODE_ENV"] }],
             errors: [{ messageId: "unexpectedProcessEnv" }],
         },
