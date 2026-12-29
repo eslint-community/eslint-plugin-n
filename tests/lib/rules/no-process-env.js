@@ -143,5 +143,10 @@ new RuleTester().run("no-process-env", rule, {
             options: [{ allowedVariables: ["NODE_ENV"] }],
             errors: [{ messageId: "unexpectedProcessEnv" }],
         },
+        {
+            code: "f(({ NODE_ENV } = process.env))",
+            options: [{ allowedVariables: ["NODE_ENV"] }],
+            errors: [{ messageId: "unexpectedProcessEnv" }],
+        },
     ],
 })
