@@ -26,6 +26,19 @@ To prevent calling the callback multiple times it is important to `return` anyti
 This rule is aimed at ensuring that callbacks used outside of the main function block are always part-of or immediately
 preceding a `return` statement. This rule decides what is a callback based on the name of the function being called.
 
+An awaited call without arguments, such as `await next()`, is not reported. Middleware for Koa and similar frameworks
+ uses it to run code after the later middleware is done:
+
+```js
+/*eslint n/callback-return: "error"*/
+
+async function responseTime(ctx, next) {
+    const start = Date.now();
+    await next();
+    ctx.set("X-Response-Time", `${Date.now() - start}ms`);
+}
+```
+
 ### Options
 
 The rule takes a single option - an array of possible callback names - which may include object methods. The default callback names are `callback`, `cb`, `next`.

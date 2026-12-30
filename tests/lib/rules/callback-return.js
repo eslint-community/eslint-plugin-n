@@ -48,6 +48,32 @@ ruleTester.run("callback-return", rule, {
             code: "var x = err => { setTimeout( () => { callback(); }); }",
         },
 
+        // the code after an awaited middleware call is meant to run
+        {
+            code: "async function x(ctx, next) { await next(); ctx.set('a', 'b'); }",
+            languageOptions: { ecmaVersion: 2017 },
+        },
+        {
+            code: "async function x(ctx, next) { await next(); }",
+            languageOptions: { ecmaVersion: 2017 },
+        },
+        {
+            code: "async function x(ctx, next) { try { await next(); } catch (err) { ctx.status = 500; } }",
+            languageOptions: { ecmaVersion: 2017 },
+        },
+        {
+            code: "async function x(ctx, next) { if (ctx.ok) { await next(); } log(); }",
+            languageOptions: { ecmaVersion: 2017 },
+        },
+        {
+            code: "async function x(ctx, next) { const result = await next(); log(result); }",
+            languageOptions: { ecmaVersion: 2017 },
+        },
+        {
+            code: "const x = async (ctx, next) => { await next(); log(); }",
+            languageOptions: { ecmaVersion: 2017 },
+        },
+
         // classes
         {
             code: "class x { horse() { callback(); } } ",
@@ -137,6 +163,28 @@ ruleTester.run("callback-return", rule, {
         "function x(err) { if (err) { process.nextTick(function(err) { callback(); }); } callback(); }", // callback() called twice
     ],
     invalid: [
+        {
+            code: "async function a(err, next) { if (err) { await next(err); } await next(); }",
+            languageOptions: { ecmaVersion: 2017 },
+            errors: [
+                {
+                    messageId: "missingReturn",
+                    line: 1,
+                    column: 48,
+                },
+            ],
+        },
+        {
+            code: "async function a(ctx, next) { next(); await log(); }",
+            languageOptions: { ecmaVersion: 2017 },
+            errors: [
+                {
+                    messageId: "missingReturn",
+                    line: 1,
+                    column: 31,
+                },
+            ],
+        },
         {
             code: "function a(err) { if (err) { callback (err); } }",
             errors: [
