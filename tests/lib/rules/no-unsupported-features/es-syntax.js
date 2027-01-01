@@ -3139,6 +3139,39 @@ runTests([
         ],
     },
     //----------------------------------------------------------------------
+    // Intl
+    //----------------------------------------------------------------------
+    {
+        keyword: "intlDatetimeformatPrototypeFormattoparts",
+        valid: [
+            {
+                code: "new Intl.DateTimeFormat().formatToParts(0)",
+                options: [{ version: "8.0.0" }],
+            },
+            {
+                code: "new Intl.DateTimeFormat().formatToParts(0)",
+                options: [{ version: "8.9.0" }],
+            },
+        ],
+        invalid: [
+            {
+                code: "new Intl.DateTimeFormat().formatToParts(0)",
+                options: [{ version: "7.10.0" }],
+                errors: [
+                    {
+                        messageId: "not-supported-till",
+                        data: {
+                            featureName:
+                                "intl-datetimeformat-prototype-formattoparts",
+                            supported: ">=8.0.0",
+                            version: "7.10.0",
+                        },
+                    },
+                ],
+            },
+        ],
+    },
+    //----------------------------------------------------------------------
     // MISC
     //----------------------------------------------------------------------
     {
