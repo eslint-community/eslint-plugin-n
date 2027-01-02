@@ -189,7 +189,7 @@
         "supported": ">=12.9.0"
     },
     "no-intl-datetimeformat-prototype-formattoparts": {
-        "supported": ">=12.9.0"
+        "supported": ">=8.0.0"
     },
     "no-intl-displaynames": {
         "supported": ">=14.0.0"
