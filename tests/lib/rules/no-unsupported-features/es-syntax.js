@@ -3147,16 +3147,19 @@ runTests([
             {
                 code: "new Intl.DateTimeFormat().formatToParts(0)",
                 options: [{ version: "8.0.0" }],
+                languageOptions: { globals: { Intl: "readonly" } },
             },
             {
                 code: "new Intl.DateTimeFormat().formatToParts(0)",
                 options: [{ version: "8.9.0" }],
+                languageOptions: { globals: { Intl: "readonly" } },
             },
         ],
         invalid: [
             {
                 code: "new Intl.DateTimeFormat().formatToParts(0)",
                 options: [{ version: "7.10.0" }],
+                languageOptions: { globals: { Intl: "readonly" } },
                 errors: [
                     {
                         messageId: "not-supported-till",
